@@ -78,3 +78,80 @@ export interface User {
   passportNumber?: string;
   jobTitle?: string;
 }
+
+export type BookingStatus =
+  | "HELD"
+  | "CONFIRMED"
+  | "CANCELLED"
+  | "REFUNDED"
+  | "EXPIRED";
+
+export type TicketStatus = "HELD" | "CONFIRMED" | "CHECKED_IN" | "CANCELLED";
+
+export type PaymentMethod =
+  | "CREDIT_CARD"
+  | "DEBIT_CARD"
+  | "PAYPAL"
+  | "BANK_TRANSFER";
+
+export interface Ticket {
+  id: string;
+  ticketNumber: string;
+  passengerName: string;
+  passportNumber: string;
+  seatNumber: string;
+  cabinClass: CabinClass;
+  fareCents: number;
+  status: TicketStatus;
+}
+
+export interface PaymentRecord {
+  method: PaymentMethod;
+  amountCents: number;
+  transactionRef: string;
+  status: "COMPLETED" | "REFUNDED";
+  paidAt: string;
+  refundedAt?: string;
+}
+
+export interface Booking {
+  id: string;
+  bookingCode: string;
+  flightId: string;
+  flightSnapshot: {
+    flightNumber: string;
+    airline: string;
+    originCode: string;
+    originCity: string;
+    destinationCode: string;
+    destinationCity: string;
+    departureTime: string;
+    arrivalTime: string;
+    durationMinutes: number;
+    aircraftModel: string;
+  };
+  status: BookingStatus;
+  totalAmountCents: number;
+  holdExpiresAt: string;
+  createdAt: string;
+  tickets: Ticket[];
+  payment?: PaymentRecord;
+}
+
+export interface PassengerSeatSelection {
+  passengerName: string;
+  passportNumber: string;
+  seatNumber: string;
+  cabinClass: CabinClass;
+}
+
+export interface CreateBookingHoldInput {
+  flight: Flight;
+  passengers: PassengerSeatSelection[];
+}
+
+export interface ProcessPaymentInput {
+  bookingCode: string;
+  method: PaymentMethod;
+}
+
