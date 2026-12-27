@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { Link, useParams, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useParams, useSearchParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   CheckCircle2,
@@ -12,9 +12,9 @@ import {
 import { getFlightById } from "../api/flightsApi";
 import {
   createBookingHold,
-  getActiveBookedSeatsForFlight,
   processBookingPayment,
 } from "../api/bookingsApi";
+import { useAuth } from "../context/AuthContext";
 import SeatMapPicker, { type AssignedSeat } from "../components/SeatMapPicker";
 import {
   CABIN_LABELS,
@@ -49,7 +49,10 @@ const PAYMENT_OPTIONS: Array<{
 export default function BookingWizardPage() {
   const { flightId = "" } = useParams();
   const [urlParams] = useSearchParams();
+  const location = useLocation();
   const queryClient = useQueryClient();
+  const { user, isLoading: authLoading } = useAuth();
+  const loginNext = encodeURIComponent(`${location.pathname}${location.search}`);
 
   const passengerCount = Math.min(
     6,
@@ -124,7 +127,7 @@ export default function BookingWizardPage() {
   });
 
   const takenSeats = useMemo(
-    () => (flight ? getActiveBookedSeatsForFlight(flight) : []),
+    () => flight?.takenSeats ?? [],
     [flight],
   );
 
@@ -185,6 +188,11 @@ export default function BookingWizardPage() {
   function handleHoldSubmit(e: FormEvent) {
     e.preventDefault();
     if (!flight) return;
+
+    if (!user) {
+      setFormError("Please sign in before holding seats and proceeding to payment.");
+      return;
+    }
 
     for (let i = 0; i < passengers.length; i++) {
       const p = passengers[i]!;
@@ -290,6 +298,18 @@ export default function BookingWizardPage() {
           )}
         </div>
       </div>
+
+      {!authLoading && !user && step === "seats" && (
+        <div className="rounded-xl bg-amber-50 border border-amber-200 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-sm text-amber-900">
+          <span>Sign in to hold seats and complete your reservation.</span>
+          <Link
+            to={`/login?next=${loginNext}`}
+            className="px-3.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold"
+          >
+            Sign In
+          </Link>
+        </div>
+      )}
 
       {formError && (
         <div className="rounded-xl bg-rose-50 border border-rose-200 px-4 py-3 flex items-center gap-2.5 text-sm text-rose-700">

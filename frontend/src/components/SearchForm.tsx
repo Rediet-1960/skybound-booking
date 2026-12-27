@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { ArrowLeftRight, Calendar, Search, Users } from "lucide-react";
 import type { Airport, CabinClass, FlightSearchParams } from "../types/airline";
-import { getTodayDateInput, getTomorrowDateInput } from "../data/mockFlights";
+import { getTodayDateInput, getTomorrowDateInput } from "../lib/dates";
 
 interface SearchFormProps {
   airports: Airport[];

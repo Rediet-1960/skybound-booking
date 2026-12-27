@@ -5,7 +5,7 @@ import { CalendarRange, Filter, PlaneTakeoff } from "lucide-react";
 import { getAirports, searchFlights } from "../api/flightsApi";
 import SearchForm from "../components/SearchForm";
 import FlightCard from "../components/FlightCard";
-import { getTomorrowDateInput } from "../data/mockFlights";
+import { getTomorrowDateInput } from "../lib/dates";
 import { calculateSeatFare, formatMoney } from "../lib/pricing";
 import type { CabinClass, Flight, FlightSearchParams } from "../types/airline";
 

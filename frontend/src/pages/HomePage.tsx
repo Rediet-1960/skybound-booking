@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Compass, Shield, Sparkles, Clock } from "lucide-react";
 import { getAirports } from "../api/flightsApi";
 import SearchForm from "../components/SearchForm";
-import { getTomorrowDateInput } from "../data/mockFlights";
+import { getTomorrowDateInput } from "../lib/dates";
 import type { FlightSearchParams } from "../types/airline";
 
 const FEATURED_ROUTES = [
