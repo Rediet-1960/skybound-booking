@@ -1,13 +1,13 @@
 # SkyBound — Flight Booking & Operations System
 
-A full-stack flight reservation and airline operations application built with **React 19, TypeScript, Tailwind CSS, TanStack Query** on the frontend and **Fastify 5, Zod, Prisma 6, SQLite** on the backend.
+A full-stack flight reservation and airline operations application built with **React 19, TypeScript, Tailwind CSS, TanStack Query** on the frontend and **Fastify 5, Zod, Prisma 6, PostgreSQL** on the backend.
 
 ## Architecture
 
 ```text
 skybound-booking/
 ├── frontend/   # React 19 + TypeScript + Vite + Tailwind CSS + TanStack Query
-└── backend/    # Fastify 5 + TypeScript + Zod + Prisma ORM + SQLite
+└── backend/    # Fastify 5 + TypeScript + Zod + Prisma ORM + PostgreSQL
 ```
 
 The Vite dev server proxies `/api/*` requests to `http://localhost:4000`, using HTTP-only JWT session cookies (`skybound_token`) for authentication.
